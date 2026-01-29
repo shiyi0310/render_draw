@@ -1,7 +1,7 @@
 // Create connection to Node.JS Server
 const socket = io();
 
-let bSize = 30; // brush size
+let bSize = 15; // brush size
 let canvas;
 let drawIsOn = false;
 let myColor;
