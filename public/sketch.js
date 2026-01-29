@@ -16,10 +16,6 @@ function setup() {
 
 function draw() {
 
-  if(drawIsOn){
-    fill(0);
-    circle(mouseX,mouseY,bSize);
-  }
 
 }
 
@@ -33,7 +29,9 @@ function mouseReleased(){
 }
 
 function mouseDragged() {
-
+  fill(myColor);
+  noStroke();
+  circle(mouseX,mouseY,bSize);
   //don't emit if we aren't drawing on the canvas
   if(!drawIsOn){
     return;
@@ -42,7 +40,12 @@ function mouseDragged() {
   socket.emit("drawing", {
     xpos: mouseX,
     ypos: mouseY,
-    userS: bSize
+    userS: bSize,
+    col:{
+      r:red(myColor),
+      g:green(myColor),
+      b:blue(myColor)
+    }
   });
 
 }
