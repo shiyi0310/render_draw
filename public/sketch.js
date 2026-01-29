@@ -15,7 +15,10 @@ function setup() {
 }
 
 function draw() {
-
+    if(drawIsOn){
+      fill(myColor);  // <--- ✅ 改成这一行！
+      circle(mouseX,mouseY,bSize);
+  }
 
 }
 
@@ -29,9 +32,7 @@ function mouseReleased(){
 }
 
 function mouseDragged() {
-  fill(myColor);
-  noStroke();
-  circle(mouseX,mouseY,bSize);
+
   //don't emit if we aren't drawing on the canvas
   if(!drawIsOn){
     return;
