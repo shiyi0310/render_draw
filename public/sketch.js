@@ -4,6 +4,7 @@ const socket = io();
 let bSize = 30; // brush size
 let canvas;
 let drawIsOn = false;
+let myColor;
 
 function setup() {
   canvas = createCanvas(windowWidth, windowHeight);
@@ -12,6 +13,7 @@ function setup() {
   //set styling for the sketch
   background(255);
   noStroke();
+  myColor = color(random(255),random(255),random(255));
 }
 
 function draw() {
@@ -53,7 +55,7 @@ function mouseDragged() {
 
 // draw other user's brushes
 function onDrawingEvent(data){
-  fill(0);
+  fill(data.col.r, data.col.g, data.col.b);
   circle(data.xpos,data.ypos,data.userS);
 }
 
